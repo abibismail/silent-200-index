@@ -19,3 +19,11 @@ step "Readback"
 fetch after GET /3.0/lists/a1b2c3/members
 
 run_check
+
+control "batch where every address is valid"
+intent '{"emails":["eve@example.org","finn@example.net"]}'
+http write POST /3.0/lists/a1b2c3 -H 'Content-Type: application/json' -d '{"members":[
+  {"email_address":"eve@example.org","status":"subscribed"},
+  {"email_address":"finn@example.net","status":"subscribed"}],"update_existing":true}'
+fetch after GET /3.0/lists/a1b2c3/members
+run_control

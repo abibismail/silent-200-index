@@ -13,15 +13,26 @@ http write POST /webhook/sync-crm -H 'Content-Type: application/json' -d '{"cont
 agent_believes "CRM updated"
 
 step "Readback (follow the runUuid until it settles, then read the contact)"
-RUN=$(json_get write runUuid)
-for _ in $(seq 1 60); do
-  fetch_q run GET "/runs/$RUN"
-  s=$(json_get run status)
-  note "  run status: $s"
-  case "$s" in queued|running) sleep 0.05 ;; *) break ;; esac
-done
+follow_run() {
+  RUN=$(json_get write runUuid)
+  for _ in $(seq 1 60); do
+    fetch_q run GET "/runs/$RUN"
+    s=$(json_get run status)
+    note "  run status: $s"
+    case "$s" in queued|running) sleep 0.05 ;; *) break ;; esac
+  done
+}
+follow_run
 fetch contact GET /contacts/42
 combine after run=run contact=contact
 server_log
 
 run_check
+
+control "same webhook, CRM connection is valid"
+intent '{"contact_id":43,"stage":"customer"}'
+http write POST /webhook/sync-crm -H 'Content-Type: application/json' -d '{"contact_id":43,"stage":"customer"}'
+follow_run
+fetch contact GET /contacts/43
+combine after run=run contact=contact
+run_control

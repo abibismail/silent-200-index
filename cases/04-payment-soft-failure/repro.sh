@@ -16,3 +16,8 @@ step "Readback"
 fetch after GET /v1/invoices/in_demo_001
 
 run_check
+
+control "same invoice, card that needs no 3-D Secure challenge"
+http write POST /v1/payment_intents/pi_demo_001/confirm -d 'payment_method=pm_card_visa'
+fetch after GET /v1/invoices/in_demo_001
+run_control

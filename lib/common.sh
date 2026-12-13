@@ -76,6 +76,10 @@ server_log() {
   if [ -s "$WORK/server.log" ]; then note "server-side log (never reaches the agent):"; note "$(cat "$WORK/server.log")"; fi
 }
 
+# Green control: the same check.py must PASS on a write that really landed.
+control() { step "Green control: $*"; }
+run_control() { python3 "$LIB/verify.py" "$CASE_DIR/check.py" "$WORK" --expect-pass; }
+
 run_check() {
   step "Deterministic post-write readback check (check.py)"
   python3 "$LIB/verify.py" "$CASE_DIR/check.py" "$WORK"

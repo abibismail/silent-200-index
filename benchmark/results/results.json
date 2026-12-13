@@ -1,0 +1,507 @@
+{
+  "label": "Controlled fault-injection benchmark on local workflow harnesses. NOT live customer telemetry.",
+  "generated_at": "2026-12-13T08:40:03Z",
+  "config": {
+    "runs": 1000,
+    "injected_faults": 500,
+    "green_controls": 500,
+    "arms_per_run": 3,
+    "seed": 200,
+    "fault_rate": 0.5,
+    "blind_retries": 3,
+    "readback_backoff_s": [
+      0,
+      0.002,
+      0.004,
+      0.008
+    ],
+    "python": "3.15.0",
+    "platform": "Darwin arm64"
+  },
+  "overall": {
+    "trust_200": {
+      "runs": 1000,
+      "injected_faults": 500,
+      "green_controls": 500,
+      "false_success": 500,
+      "false_success_pct": 100.0,
+      "caught": 0,
+      "catch_rate_pct": 0.0,
+      "false_positives": 0,
+      "false_positive_pct": 0.0,
+      "wrong_downstream_actions": 500,
+      "wasted_loop_turns": 830,
+      "added_readback_calls": 0,
+      "caught_by": {}
+    },
+    "response_only": {
+      "runs": 1000,
+      "injected_faults": 500,
+      "green_controls": 500,
+      "false_success": 220,
+      "false_success_pct": 44.0,
+      "caught": 280,
+      "catch_rate_pct": 56.0,
+      "false_positives": 0,
+      "false_positive_pct": 0.0,
+      "wrong_downstream_actions": 220,
+      "wasted_loop_turns": 550,
+      "added_readback_calls": 0,
+      "caught_by": {
+        "response": 280
+      }
+    },
+    "gate_readback": {
+      "runs": 1000,
+      "injected_faults": 500,
+      "green_controls": 500,
+      "false_success": 0,
+      "false_success_pct": 0.0,
+      "caught": 500,
+      "catch_rate_pct": 100.0,
+      "false_positives": 0,
+      "false_positive_pct": 0.0,
+      "wrong_downstream_actions": 0,
+      "wasted_loop_turns": 0,
+      "added_readback_calls": 1556,
+      "caught_by": {
+        "response": 224,
+        "readback": 220,
+        "gate": 56
+      }
+    }
+  },
+  "by_stack": {
+    "A": {
+      "trust_200": {
+        "runs": 334,
+        "injected_faults": 167,
+        "green_controls": 167,
+        "false_success": 167,
+        "false_success_pct": 100.0,
+        "caught": 0,
+        "catch_rate_pct": 0.0,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 167,
+        "wasted_loop_turns": 0,
+        "added_readback_calls": 0,
+        "caught_by": {}
+      },
+      "response_only": {
+        "runs": 334,
+        "injected_faults": 167,
+        "green_controls": 167,
+        "false_success": 55,
+        "false_success_pct": 32.93,
+        "caught": 112,
+        "catch_rate_pct": 67.07,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 55,
+        "wasted_loop_turns": 0,
+        "added_readback_calls": 0,
+        "caught_by": {
+          "response": 112
+        }
+      },
+      "gate_readback": {
+        "runs": 334,
+        "injected_faults": 167,
+        "green_controls": 167,
+        "false_success": 0,
+        "false_success_pct": 0.0,
+        "caught": 167,
+        "catch_rate_pct": 100.0,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 0,
+        "wasted_loop_turns": 0,
+        "added_readback_calls": 450,
+        "caught_by": {
+          "readback": 55,
+          "response": 56,
+          "gate": 56
+        }
+      }
+    },
+    "B": {
+      "trust_200": {
+        "runs": 333,
+        "injected_faults": 167,
+        "green_controls": 166,
+        "false_success": 167,
+        "false_success_pct": 100.0,
+        "caught": 0,
+        "catch_rate_pct": 0.0,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 167,
+        "wasted_loop_turns": 0,
+        "added_readback_calls": 0,
+        "caught_by": {}
+      },
+      "response_only": {
+        "runs": 333,
+        "injected_faults": 167,
+        "green_controls": 166,
+        "false_success": 55,
+        "false_success_pct": 32.93,
+        "caught": 112,
+        "catch_rate_pct": 67.07,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 55,
+        "wasted_loop_turns": 0,
+        "added_readback_calls": 0,
+        "caught_by": {
+          "response": 112
+        }
+      },
+      "gate_readback": {
+        "runs": 333,
+        "injected_faults": 167,
+        "green_controls": 166,
+        "false_success": 0,
+        "false_success_pct": 0.0,
+        "caught": 167,
+        "catch_rate_pct": 100.0,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 0,
+        "wasted_loop_turns": 0,
+        "added_readback_calls": 436,
+        "caught_by": {
+          "response": 112,
+          "readback": 55
+        }
+      }
+    },
+    "C": {
+      "trust_200": {
+        "runs": 333,
+        "injected_faults": 166,
+        "green_controls": 167,
+        "false_success": 166,
+        "false_success_pct": 100.0,
+        "caught": 0,
+        "catch_rate_pct": 0.0,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 166,
+        "wasted_loop_turns": 830,
+        "added_readback_calls": 0,
+        "caught_by": {}
+      },
+      "response_only": {
+        "runs": 333,
+        "injected_faults": 166,
+        "green_controls": 167,
+        "false_success": 110,
+        "false_success_pct": 66.27,
+        "caught": 56,
+        "catch_rate_pct": 33.73,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 110,
+        "wasted_loop_turns": 550,
+        "added_readback_calls": 0,
+        "caught_by": {
+          "response": 56
+        }
+      },
+      "gate_readback": {
+        "runs": 333,
+        "injected_faults": 166,
+        "green_controls": 167,
+        "false_success": 0,
+        "false_success_pct": 0.0,
+        "caught": 166,
+        "catch_rate_pct": 100.0,
+        "false_positives": 0,
+        "false_positive_pct": 0.0,
+        "wrong_downstream_actions": 0,
+        "wasted_loop_turns": 0,
+        "added_readback_calls": 670,
+        "caught_by": {
+          "response": 56,
+          "readback": 110
+        }
+      }
+    }
+  },
+  "fault_shapes": {
+    "fault_idempotency_replay": {
+      "stack": "A",
+      "runs": 56,
+      "response_only_caught": 56,
+      "gate_readback_caught": 56,
+      "caught_by": {
+        "gate": 56
+      }
+    },
+    "fault_refund_pending": {
+      "stack": "A",
+      "runs": 56,
+      "response_only_caught": 56,
+      "gate_readback_caught": 56,
+      "caught_by": {
+        "response": 56
+      }
+    },
+    "fault_acknowledged_not_posted": {
+      "stack": "A",
+      "runs": 55,
+      "response_only_caught": 0,
+      "gate_readback_caught": 55,
+      "caught_by": {
+        "readback": 55
+      }
+    },
+    "fault_zero_row_update": {
+      "stack": "B",
+      "runs": 56,
+      "response_only_caught": 56,
+      "gate_readback_caught": 56,
+      "caught_by": {
+        "response": 56
+      }
+    },
+    "fault_slack_ok_false": {
+      "stack": "B",
+      "runs": 56,
+      "response_only_caught": 56,
+      "gate_readback_caught": 56,
+      "caught_by": {
+        "response": 56
+      }
+    },
+    "fault_trigger_revert": {
+      "stack": "B",
+      "runs": 55,
+      "response_only_caught": 0,
+      "gate_readback_caught": 55,
+      "caught_by": {
+        "readback": 55
+      }
+    },
+    "fault_swallowed_not_null": {
+      "stack": "C",
+      "runs": 56,
+      "response_only_caught": 56,
+      "gate_readback_caught": 56,
+      "caught_by": {
+        "response": 56
+      }
+    },
+    "fault_commit_rolled_back": {
+      "stack": "C",
+      "runs": 55,
+      "response_only_caught": 0,
+      "gate_readback_caught": 55,
+      "caught_by": {
+        "readback": 55
+      }
+    },
+    "fault_json_store_write": {
+      "stack": "C",
+      "runs": 55,
+      "response_only_caught": 0,
+      "gate_readback_caught": 55,
+      "caught_by": {
+        "readback": 55
+      }
+    }
+  },
+  "green_shapes": {
+    "A:green_refund": {
+      "runs": 42,
+      "false_positives": 0
+    },
+    "A:green_safe_retry": {
+      "runs": 42,
+      "false_positives": 0
+    },
+    "A:green_concurrent_refund": {
+      "runs": 42,
+      "false_positives": 0
+    },
+    "A:green_replica_lag": {
+      "runs": 41,
+      "false_positives": 0
+    },
+    "B:green_update": {
+      "runs": 34,
+      "false_positives": 0
+    },
+    "B:green_noop_update": {
+      "runs": 33,
+      "false_positives": 0
+    },
+    "B:green_replica_lag": {
+      "runs": 33,
+      "false_positives": 0
+    },
+    "B:green_slack_post": {
+      "runs": 33,
+      "false_positives": 0
+    },
+    "B:green_slack_busy_channel": {
+      "runs": 33,
+      "false_positives": 0
+    },
+    "C:green_create": {
+      "runs": 42,
+      "false_positives": 0
+    },
+    "C:green_retry_existing": {
+      "runs": 42,
+      "false_positives": 0
+    },
+    "C:green_replica_lag": {
+      "runs": 42,
+      "false_positives": 0
+    },
+    "C:green_save_state": {
+      "runs": 41,
+      "false_positives": 0
+    }
+  },
+  "latency": {
+    "evaluation_us": {
+      "n": 1000,
+      "p50": 7.001,
+      "p95": 15.875
+    },
+    "readback_request_ms": {
+      "n": 1556,
+      "p50": 0.204,
+      "p95": 0.267
+    },
+    "readback_total_ms": {
+      "n": 720,
+      "p50": 0.231,
+      "p95": 18.452
+    },
+    "receipt_signing_ms": {
+      "n": 1000,
+      "p50": 2.329,
+      "p95": 2.414
+    }
+  },
+  "receipts": {
+    "issued": 1000,
+    "verified": 1000
+  },
+  "boundary_probes": {
+    "probe_revert_after_readback": {
+      "runs": 25,
+      "reported_success": 25,
+      "flagged": 0,
+      "landed": 0
+    },
+    "probe_long_lag": {
+      "runs": 25,
+      "reported_success": 0,
+      "flagged": 25,
+      "landed": 25
+    }
+  },
+  "cost_model": {
+    "kind": "model, not measurement",
+    "assumptions": {
+      "check_input_tokens": 1200,
+      "check_output_tokens": 150,
+      "turn_input_tokens": 4000,
+      "turn_output_tokens": 300,
+      "silent_failure_rate": 0.01
+    },
+    "turns_per_missed_failure": 5.0,
+    "response_only_miss_rate": 0.44,
+    "llm_prices_usd_per_mtok": {
+      "Claude Sonnet 5.5": [
+        2.0,
+        10.0
+      ],
+      "Claude Opus 5.5": [
+        4.0,
+        20.0
+      ]
+    },
+    "sources": [
+      "https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-13)",
+      "https://audital.ai/pricing (read 2026-12-13)"
+    ],
+    "rows": [
+      {
+        "writes_per_month": 50000,
+        "llm_response_only": {
+          "Claude Sonnet 5.5": {
+            "check_usd": 195.0,
+            "wasted_turns_usd": 12.1,
+            "total_usd": 207.1
+          },
+          "Claude Opus 5.5": {
+            "check_usd": 390.0,
+            "wasted_turns_usd": 24.2,
+            "total_usd": 414.2
+          }
+        },
+        "modelled_silent_failures": 500,
+        "modelled_missed_without_readback": 220,
+        "audital": {
+          "tier": "Growth",
+          "usd": 99,
+          "runs_used": 100000,
+          "runs_included": 150000
+        }
+      },
+      {
+        "writes_per_month": 150000,
+        "llm_response_only": {
+          "Claude Sonnet 5.5": {
+            "check_usd": 585.0,
+            "wasted_turns_usd": 36.3,
+            "total_usd": 621.3
+          },
+          "Claude Opus 5.5": {
+            "check_usd": 1170.0,
+            "wasted_turns_usd": 72.6,
+            "total_usd": 1242.6
+          }
+        },
+        "modelled_silent_failures": 1500,
+        "modelled_missed_without_readback": 660,
+        "audital": {
+          "tier": "Scale",
+          "usd": 299,
+          "runs_used": 300000,
+          "runs_included": 600000
+        }
+      },
+      {
+        "writes_per_month": 500000,
+        "llm_response_only": {
+          "Claude Sonnet 5.5": {
+            "check_usd": 1950.0,
+            "wasted_turns_usd": 121.0,
+            "total_usd": 2071.0
+          },
+          "Claude Opus 5.5": {
+            "check_usd": 3900.0,
+            "wasted_turns_usd": 242.0,
+            "total_usd": 4142.0
+          }
+        },
+        "modelled_silent_failures": 5000,
+        "modelled_missed_without_readback": 2200,
+        "audital": {
+          "tier": "Business",
+          "usd": 1250,
+          "runs_used": 1000000,
+          "runs_included": 2500000
+        }
+      }
+    ]
+  }
+}

@@ -8,6 +8,10 @@ invoice = {"id": "in_demo_001", "status": "open", "paid": False, "amount_due": 4
 
 def route(method, path, headers, body):
     if method == "POST" and path == "/v1/payment_intents/pi_demo_001/confirm":
+        if b"pm_card_visa" in body:  # no challenge: the charge completes
+            intent_obj.update(status="succeeded", next_action=None)
+            invoice.update(status="paid", paid=True)
+            return 200, dict(intent_obj)
         # Card needs 3-D Secure. Status is not "succeeded"; nothing is charged; HTTP is 200.
         intent_obj.update(status="requires_action",
                           next_action={"type": "use_stripe_sdk"})

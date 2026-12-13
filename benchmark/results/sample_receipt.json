@@ -1,0 +1,38 @@
+{
+  "payload": {
+    "schema": "silent-200-benchmark-receipt/v1",
+    "issuer": "silent-200-index local benchmark harness. NOT an audital.ai production API receipt.",
+    "environment": "controlled-fault-injection (not customer telemetry)",
+    "run_id": "run-4-gate_readback",
+    "stack": "C",
+    "verdict": "FLAGGED",
+    "reason": "0 records found (expected 1)",
+    "llm_tokens": 0,
+    "evidence_sha256": {
+      "intent": "6b884d55745adce6032a895d98c7faf63f79139ee819680a2ff8928d55a15171",
+      "response": "6fb8641d50be2db66e4d469bc01195fdb84e3d8e19769cbbad47296f8065082b",
+      "readback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "issued_at": "2026-12-13T08:39:52Z"
+  },
+  "evidence": {
+    "intent": {
+      "n": 4,
+      "tool": "create_order",
+      "ref": "ext-4",
+      "customer_id": "cus_4",
+      "sku": "SKU-35",
+      "qty": 1
+    },
+    "response": {
+      "success": true,
+      "data": {
+        "id": 1
+      }
+    },
+    "readback": []
+  },
+  "alg": "Ed25519",
+  "public_key": "28963caf4f93f66d20c43036390771722546d16c4cea9d1d8aae5f00d2afcef2",
+  "signature": "7d7ab8a8fa9fb820fecc79173c32b40ddd83f684d6ee6dd1d3abec2eb1ba62e0a41e24800a7ec24b732581a3d8c10a993686158b2f9ab6140cf5fc11e760d008"
+}

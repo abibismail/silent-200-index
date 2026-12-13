@@ -18,3 +18,9 @@ fetch after GET /api/notes/n1
 server_log
 
 run_check
+
+control "same note, endpoint that decodes UTF-8 and does not truncate"
+http write POST /api/v2/notes -H 'Content-Type: application/json' \
+  -d '{"id":"n1","body":"Café menu: crème brûlée, 2 × espresso ✓"}'
+fetch after GET /api/notes/n1
+run_control

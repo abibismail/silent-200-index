@@ -16,6 +16,7 @@ def log(msg):
 def serve(route):
     class Handler(BaseHTTPRequestHandler):
         protocol_version = "HTTP/1.1"
+        disable_nagle_algorithm = True  # headers and body are separate writes; avoids ~40 ms stalls
 
         def version_string(self):
             return "mock"

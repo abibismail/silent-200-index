@@ -17,3 +17,9 @@ step "Readback"
 fetch after GET '/api/conversations.history?channel=C0DEPLOYS'
 
 run_check
+
+control "same message, channel the bot is a member of"
+http write POST /api/chat.postMessage -H 'Content-Type: application/json' \
+  -d '{"channel":"C0RELEASES","text":"Deploy v2.4.1 finished"}'
+fetch after GET '/api/conversations.history?channel=C0RELEASES'
+run_control

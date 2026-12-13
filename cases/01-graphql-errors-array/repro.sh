@@ -18,3 +18,9 @@ step "Readback"
 fetch after POST /admin/api/graphql.json -H 'Content-Type: application/json' -d "$Q"
 
 run_check
+
+control "same mutation, token has write_products"
+http write POST /admin/api/graphql.json -H 'Content-Type: application/json' -H 'X-Shopify-Access-Token: has-write-products' \
+  -d '{"query":"mutation { productUpdate(input: {id: \"gid://shopify/Product/1\", title: \"Classic Tee (Summer Edition)\"}) { product { title } userErrors { field message } } }"}'
+fetch after POST /admin/api/graphql.json -H 'Content-Type: application/json' -d "$Q"
+run_control

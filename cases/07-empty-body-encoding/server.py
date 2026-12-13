@@ -14,6 +14,10 @@ def route(method, path, headers, body):
         notes[note["id"]] = stored
         log(f"Warning 1265: Data truncated for column 'body' ({len(note['body'])} -> 24 chars)")
         return 200, b""                          # "OK", no body
+    if method == "POST" and path == "/api/v2/notes":  # fixed endpoint: UTF-8, TEXT column, echoes the row
+        note = json.loads(body.decode("utf-8"))
+        notes[note["id"]] = note["body"]
+        return 200, dict(note)
     if method == "GET" and path.startswith("/api/notes/"):
         nid = path.rsplit("/", 1)[1]
         return (200, {"id": nid, "body": notes[nid]}) if nid in notes else (404, {"error": "not found"})

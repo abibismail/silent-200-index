@@ -18,3 +18,9 @@ fetch after GET '/v1/orders?ref=ext-77'
 server_log
 
 run_check
+
+control "same order, correct field name"
+http write POST /v1/orders -H 'Content-Type: application/json' \
+  -d '{"ref":"ext-77","customer_id":"cus_9","sku":"SKU-9","qty":3}'
+fetch after GET '/v1/orders?ref=ext-77'
+run_control

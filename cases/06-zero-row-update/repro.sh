@@ -17,3 +17,9 @@ step "Readback (service role)"
 fetch after GET '/rest/v1/tasks?id=eq.7' -H 'Authorization: Bearer service-role'
 
 run_check
+
+control "same PATCH, valid user token"
+http write PATCH '/rest/v1/tasks?id=eq.7' -H 'Authorization: Bearer valid-user-123' \
+  -H 'Content-Type: application/json' -H 'Prefer: return=representation' -d '{"status":"done"}'
+fetch after GET '/rest/v1/tasks?id=eq.7' -H 'Authorization: Bearer service-role'
+run_control
