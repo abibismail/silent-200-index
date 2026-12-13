@@ -37,30 +37,20 @@ Both are architectural limits. They ran as separate probes and are **not** in th
 
 | Measure | p50 | p95 |
 | --- | --- | --- |
-| Check evaluation | 7.0 µs | 15.9 µs |
+| Check evaluation | 7.2 µs | 16.8 µs |
 | One local readback request | 0.20 ms | 0.27 ms |
-| Readback incl. polling | 0.23 ms | 18.45 ms |
-| Ed25519 receipt signing (pure Python) | 2.33 ms | 2.41 ms |
+| Readback incl. polling | 0.23 ms | 18.47 ms |
+| Ed25519 receipt signing (pure Python) | 2.33 ms | 2.42 ms |
 
 Loopback only. A real readback costs one network round trip to your system, and a hosted verifier adds its own.
 
-## Monthly cost (arithmetic model, not measurement or customer spend)
+## Operational impact (controlled local harness)
 
-| Writes/mo | Claude Sonnet 5.5<br>($2.00 in / $10.00 out per 1M) | Claude Opus 5.5<br>($4.00 in / $20.00 out per 1M) | Audital flat tier |
-| --- | --- | --- | --- |
-| 50,000 | $207.10 | $414.20 | $99 Growth |
-| 150,000 | $621.30 | $1,242.60 | $299 Scale |
-| 500,000 | $2,071.00 | $4,142.00 | $1,250 Business |
+Counts from the 1,000 runs above. The harness measures actions and retries, not money or staff time.
 
-- LLM columns price a check that sees only the response. **No model was run**: each is assigned the stand-in's 220/500 (44.0%) miss rate.
-- LLM rates are Anthropic first-party list prices without caching or batch discounts. Source: https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-13).
-- Assumed: 1,200 input + 150 output tokens per check, 1% silent-failure rate (illustrative), 5 wasted turns per missed failure (from Stack C's scripted policy) at 4,000 + 300 tokens. Token counts are held equal across models, although tokenizers differ.
-- Audital counts 2 runs per verified write (gate + readback), so 150k writes needs Scale, not Growth. Source: https://audital.ai/pricing (read 2026-12-13).
-- **Scope: current frontier models only.** Smaller models are not priced here. They cost less, and a small-model check can cost less than the Audital flat tier.
-- **The case for readback is coverage, not price.** A check that sees only the response cannot detect 4 of these 9 fault shapes, whatever the model: 220/500 (44.0%) of the injected faults in this mix. In Stack C, each missed fault also triggers the scripted retry loop counted above.
-- A larger model does not remove that gap. Claude Sonnet 5.5 and Claude Opus 5.5 model at $207 to $4,142/mo across these volumes. Any of these models could catch the same faults if it were also given a readback.
-- Gate + readback caught 500/500 (100.0%) of the tested shapes with 0 LLM tokens and a check that evaluates in microseconds. The readback itself is an extra request, at network speed.
-- The same checks self-hosted, as in this repo, have no licence fee. Your own API, hosting and engineering costs are excluded everywhere.
+- **Downstream damage prevented.** Gate + readback let 0 wrong downstream actions through, against 500 when trusting HTTP 200 and 220 with a response-only check. Here those are refund confirmations, CRM handoffs and agent steps that ran on a write that never landed.
+- **Retry waste eliminated.** Stack C wasted 0 agent loop turns, against 830 and 550. In a real agent, each avoided turn is a model call and its latency saved, and one less failed loop for a person to untangle. The retry policy is scripted, so the size of the saving depends on yours.
+- **Deterministic checks with a signed record.** Verification used 0 LLM tokens, and each check evaluated in microseconds (p50 7.2 µs) plus the readback request. Each Ed25519 receipt records what the readback returned at that moment, and anyone can verify offline that it was not altered.
 
 ## Operating shift (qualitative, not measured)
 

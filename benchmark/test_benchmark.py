@@ -6,7 +6,6 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import cost
 import ed25519
 import receipt
 import run
@@ -50,9 +49,6 @@ class Tests(unittest.TestCase):
         for text in ("0", "1", "nan", "inf", "x"):
             with self.assertRaises(argparse.ArgumentTypeError, msg=text):
                 run.fraction(text)
-
-    def test_tiers_count_two_runs_per_write(self):
-        self.assertEqual([cost.tier_for(w)[0] for w in cost.VOLUMES], ["Growth", "Scale", "Business"])
 
 
 if __name__ == "__main__":

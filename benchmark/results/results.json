@@ -1,6 +1,6 @@
 {
   "label": "Controlled fault-injection benchmark on local workflow harnesses. NOT live customer telemetry.",
-  "generated_at": "2026-12-13T08:40:03Z",
+  "generated_at": "2026-12-13T08:43:46Z",
   "config": {
     "runs": 1000,
     "injected_faults": 500,
@@ -370,23 +370,23 @@
   "latency": {
     "evaluation_us": {
       "n": 1000,
-      "p50": 7.001,
-      "p95": 15.875
+      "p50": 7.168,
+      "p95": 16.834
     },
     "readback_request_ms": {
       "n": 1556,
-      "p50": 0.204,
-      "p95": 0.267
+      "p50": 0.205,
+      "p95": 0.271
     },
     "readback_total_ms": {
       "n": 720,
-      "p50": 0.231,
-      "p95": 18.452
+      "p50": 0.229,
+      "p95": 18.466
     },
     "receipt_signing_ms": {
       "n": 1000,
-      "p50": 2.329,
-      "p95": 2.414
+      "p50": 2.33,
+      "p95": 2.417
     }
   },
   "receipts": {
@@ -406,102 +406,5 @@
       "flagged": 25,
       "landed": 25
     }
-  },
-  "cost_model": {
-    "kind": "model, not measurement",
-    "assumptions": {
-      "check_input_tokens": 1200,
-      "check_output_tokens": 150,
-      "turn_input_tokens": 4000,
-      "turn_output_tokens": 300,
-      "silent_failure_rate": 0.01
-    },
-    "turns_per_missed_failure": 5.0,
-    "response_only_miss_rate": 0.44,
-    "llm_prices_usd_per_mtok": {
-      "Claude Sonnet 5.5": [
-        2.0,
-        10.0
-      ],
-      "Claude Opus 5.5": [
-        4.0,
-        20.0
-      ]
-    },
-    "sources": [
-      "https://platform.claude.com/docs/en/about-claude/pricing (read 2026-12-13)",
-      "https://audital.ai/pricing (read 2026-12-13)"
-    ],
-    "rows": [
-      {
-        "writes_per_month": 50000,
-        "llm_response_only": {
-          "Claude Sonnet 5.5": {
-            "check_usd": 195.0,
-            "wasted_turns_usd": 12.1,
-            "total_usd": 207.1
-          },
-          "Claude Opus 5.5": {
-            "check_usd": 390.0,
-            "wasted_turns_usd": 24.2,
-            "total_usd": 414.2
-          }
-        },
-        "modelled_silent_failures": 500,
-        "modelled_missed_without_readback": 220,
-        "audital": {
-          "tier": "Growth",
-          "usd": 99,
-          "runs_used": 100000,
-          "runs_included": 150000
-        }
-      },
-      {
-        "writes_per_month": 150000,
-        "llm_response_only": {
-          "Claude Sonnet 5.5": {
-            "check_usd": 585.0,
-            "wasted_turns_usd": 36.3,
-            "total_usd": 621.3
-          },
-          "Claude Opus 5.5": {
-            "check_usd": 1170.0,
-            "wasted_turns_usd": 72.6,
-            "total_usd": 1242.6
-          }
-        },
-        "modelled_silent_failures": 1500,
-        "modelled_missed_without_readback": 660,
-        "audital": {
-          "tier": "Scale",
-          "usd": 299,
-          "runs_used": 300000,
-          "runs_included": 600000
-        }
-      },
-      {
-        "writes_per_month": 500000,
-        "llm_response_only": {
-          "Claude Sonnet 5.5": {
-            "check_usd": 1950.0,
-            "wasted_turns_usd": 121.0,
-            "total_usd": 2071.0
-          },
-          "Claude Opus 5.5": {
-            "check_usd": 3900.0,
-            "wasted_turns_usd": 242.0,
-            "total_usd": 4142.0
-          }
-        },
-        "modelled_silent_failures": 5000,
-        "modelled_missed_without_readback": 2200,
-        "audital": {
-          "tier": "Business",
-          "usd": 1250,
-          "runs_used": 1000000,
-          "runs_included": 2500000
-        }
-      }
-    ]
   }
 }

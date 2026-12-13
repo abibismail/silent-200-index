@@ -53,7 +53,3 @@ The replay fault models a gateway or homegrown cache that looks up the key only.
 Every gate + readback run is signed with Ed25519 over canonical JSON, including SHA-256 hashes of the intent, response and readback. The key is generated per benchmark and discarded. A valid signature shows the receipt was not altered. To establish who signed it, pin a key you trust with `--pubkey`.
 
 `results/sample_receipt.json` comes from this harness, not from the audital.ai production API, and its signed `issuer` field says so. The format is this benchmark's own, not Audital's production schema. `ed25519.py` is plain Python and not constant-time, so don't use it with real keys.
-
-## Cost model
-
-`cost.py` holds every price and assumption. It is arithmetic, not measurement, and no model was run: change the token counts, failure rate or prices to match your stack.

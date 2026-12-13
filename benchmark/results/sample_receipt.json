@@ -13,7 +13,7 @@
       "response": "6fb8641d50be2db66e4d469bc01195fdb84e3d8e19769cbbad47296f8065082b",
       "readback": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
     },
-    "issued_at": "2026-12-13T08:39:52Z"
+    "issued_at": "2026-12-13T08:43:35Z"
   },
   "evidence": {
     "intent": {
@@ -33,6 +33,6 @@
     "readback": []
   },
   "alg": "Ed25519",
-  "public_key": "28963caf4f93f66d20c43036390771722546d16c4cea9d1d8aae5f00d2afcef2",
-  "signature": "7d7ab8a8fa9fb820fecc79173c32b40ddd83f684d6ee6dd1d3abec2eb1ba62e0a41e24800a7ec24b732581a3d8c10a993686158b2f9ab6140cf5fc11e760d008"
+  "public_key": "5f5fe02e843b3f649b66773f74a70c9856cfe10ac6c242fd63878810e49922ce",
+  "signature": "18663be17f69b7aface3ff79bd13129ceb0b3cdbaa06e305641663b16ffb5af82b78813cf6680ac6308ffe073b1cf3ff5c28c67238e1099b64a75a689a340d0f"
 }

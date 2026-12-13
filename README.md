@@ -89,9 +89,15 @@ The faults repeat 9 known shapes, so 500/500 is coverage of those shapes, not a 
 
 A readback proves state at the moment it was read. It cannot see a later reversion, and it cannot tell a slow replica from a lost write once polling ends.
 
-### Cost
+### Operational impact (controlled local harness)
 
-The case for readback is coverage, not price. We priced response-only checks on current frontier models (Claude Sonnet 5.5 and Claude Opus 5.5) at a modelled $207 to $4,142/mo for 50k to 500k writes. Smaller models are not priced here; they cost less, and can cost less than Audital's flat tiers. No response-only check, whatever the model, can see the 4 of 9 fault shapes where the response looks correct. [Full results, cost model and limits](benchmark/results/summary.md).
+| Over the same 1,000 runs | Trust HTTP 200 | Response-only check | Gate + readback |
+|---|---|---|---|
+| Wrong downstream actions taken | 500 | 220 | 0 |
+| Wasted agent loop turns (Stack C, scripted retries) | 830 | 550 | 0 |
+| LLM tokens used by the check | 0 | 0 | 0 |
+
+In a real agent, each avoided retry saves a model call and its latency, and each avoided wrong action is one less thing for a person to clean up. The trade-off is added reads: 1,556 readback requests here. The check itself evaluates in microseconds. Each run gets an Ed25519 receipt of what the readback returned at that moment, verifiable offline. [Full results and limits](benchmark/results/summary.md).
 
 ```bash
 python3 benchmark/run.py --runs 1000    # rerun it
@@ -139,4 +145,4 @@ Got a 200 OK that wasn't? Open a PR with `cases/11-your-case/`:
 
 ---
 
-<sub>If you'd rather not hand-write these checks: [`npx -y @audital/mcp-server`](https://www.npmjs.com/package/@audital/mcp-server) runs post-write verification as an MCP server, there's a [browser sandbox](https://audital.ai/?utm_source=github&utm_medium=repo&utm_campaign=silent_200_index#demo), and a free read-only [Grok Bot template](https://x.ai/bot/rbRMOG5Dc_9Ycd2_isJiC).</sub>
+<sub>Disclosure: this open pattern is maintained alongside [Audital](https://audital.ai).</sub>

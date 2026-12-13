@@ -21,7 +21,6 @@ from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import cost  # noqa: E402
 import ed25519  # noqa: E402
 import receipt  # noqa: E402
 from stacks import STACKS  # noqa: E402
@@ -179,8 +178,6 @@ def markdown(res):
     n_f = len(res["fault_shapes"])
     blind = [s for s, x in res["fault_shapes"].items() if x["response_only_caught"] == 0]
     p1, p2 = (res["boundary_probes"][p] for p in PROBES)
-    a = res["cost_model"]["assumptions"]
-    big = [r["llm_response_only"][m]["total_usd"] for r, m in ((res["cost_model"]["rows"][0], "Claude Sonnet 5.5"), (res["cost_model"]["rows"][-1], "Claude Opus 5.5"))]
     extra = "".join(f" {flag} {c[k]}" for flag, k, d in (("--fault-rate", "fault_rate", 0.5), ("--blind-retries", "blind_retries", 3)) if c[k] != d)
     blind_spots = f"## Known blind spots of gate + readback ({TAG})\n\n" + table(["Boundary probe", "Result", "What it means"], [
         ["State reverted after the readback", f"**Missed {p1['reported_success']}/{p1['runs']}**", "A readback proves state at the moment it was read. Later reversions need a later check."],
@@ -215,19 +212,11 @@ A valid signature shows the receipt was not altered after signing. It does not p
             ["Readback incl. polling", f"{L['readback_total_ms']['p50']:.2f} ms", f"{L['readback_total_ms']['p95']:.2f} ms"],
             ["Ed25519 receipt signing (pure Python)", f"{L['receipt_signing_ms']['p50']:.2f} ms", f"{L['receipt_signing_ms']['p95']:.2f} ms"]]),
         "Loopback only. A real readback costs one network round trip to your system, and a hosted verifier adds its own.",
-        "## Monthly cost (arithmetic model, not measurement or customer spend)", table(
-            ["Writes/mo", *(f"{m}<br>(${p[0]:.2f} in / ${p[1]:.2f} out per 1M)" for m, p in cost.LLM_PRICES.items()), "Audital flat tier"],
-            [[f"{r['writes_per_month']:,}", *(f"${x['total_usd']:,.2f}" for x in r["llm_response_only"].values()),
-              f"${r['audital']['usd']:,} {r['audital']['tier']}"] for r in res["cost_model"]["rows"]]),
-        f"""- LLM columns price a check that sees only the response. **No model was run**: each is assigned the stand-in's {frac(o['response_only']['false_success'], o['response_only']['injected_faults'])} miss rate.
-- LLM rates are Anthropic first-party list prices without caching or batch discounts. Source: {cost.LLM_PRICE_SOURCE}.
-- Assumed: {a['check_input_tokens']:,} input + {a['check_output_tokens']} output tokens per check, {a['silent_failure_rate']:.0%} silent-failure rate (illustrative), {res['cost_model']['turns_per_missed_failure']:g} wasted turns per missed failure (from Stack C's scripted policy) at {a['turn_input_tokens']:,} + {a['turn_output_tokens']} tokens. Token counts are held equal across models, although tokenizers differ.
-- Audital counts 2 runs per verified write (gate + readback), so 150k writes needs Scale, not Growth. Source: {cost.AUDITAL_SOURCE}.
-- **Scope: current frontier models only.** Smaller models are not priced here. They cost less, and a small-model check can cost less than the Audital flat tier.
-- **The case for readback is coverage, not price.** A check that sees only the response cannot detect {len(blind)} of these {n_f} fault shapes, whatever the model: {frac(o['response_only']['false_success'], o['response_only']['injected_faults'])} of the injected faults in this mix. In Stack C, each missed fault also triggers the scripted retry loop counted above.
-- A larger model does not remove that gap. Claude Sonnet 5.5 and Claude Opus 5.5 model at ${big[0]:,.0f} to ${big[1]:,.0f}/mo across these volumes. Any of these models could catch the same faults if it were also given a readback.
-- Gate + readback caught {frac(o['gate_readback']['caught'], o['gate_readback']['injected_faults'])} of the tested shapes with 0 LLM tokens and a check that evaluates in microseconds. The readback itself is an extra request, at network speed.
-- The same checks self-hosted, as in this repo, have no licence fee. Your own API, hosting and engineering costs are excluded everywhere.""",
+        "## Operational impact (controlled local harness)", f"""Counts from the {c['runs']:,} runs above. The harness measures actions and retries, not money or staff time.
+
+- **Downstream damage prevented.** Gate + readback let {arms[2]['wrong_downstream_actions']} wrong downstream actions through, against {arms[0]['wrong_downstream_actions']} when trusting HTTP 200 and {arms[1]['wrong_downstream_actions']} with a response-only check. Here those are refund confirmations, CRM handoffs and agent steps that ran on a write that never landed.
+- **Retry waste eliminated.** Stack C wasted {arms[2]['wasted_loop_turns']} agent loop turns, against {arms[0]['wasted_loop_turns']} and {arms[1]['wasted_loop_turns']}. In a real agent, each avoided turn is a model call and its latency saved, and one less failed loop for a person to untangle. The retry policy is scripted, so the size of the saving depends on yours.
+- **Deterministic checks with a signed record.** Verification used 0 LLM tokens, and each check evaluated in microseconds (p50 {L['evaluation_us']['p50']:.1f} µs) plus the readback request. Each Ed25519 receipt records what the readback returned at that moment, and anyone can verify offline that it was not altered.""",
         "## Operating shift (qualitative, not measured)", table(["", "Trust 200 / manual", "Gate + readback"], [
             ["How a silent failure surfaces", "Later, from a customer or a broken next step", "At the write, before the next step runs"],
             ["What the next step acts on", "A status code", "State read back from the system of record"],
@@ -259,12 +248,7 @@ def terminal(res):
     row("Added readback requests", lambda x: x["added_readback_calls"])
     lines += ["", f"Check eval   p50 {L['evaluation_us']['p50']:.1f} µs · p95 {L['evaluation_us']['p95']:.1f} µs · 0 LLM tokens",
               f"Readback     p50 {L['readback_request_ms']['p50']:.2f} ms · p95 {L['readback_request_ms']['p95']:.2f} ms (loopback)",
-              f"{G}Receipts     {res['receipts']['verified']}/{res['receipts']['issued']} Ed25519 signatures verified offline{X}", "",
-              f"{B}{'Modelled $/mo':16}" + "".join(f"{m.replace('Claude ', ''):>13}" for m in cost.LLM_PRICES) + f"{'Audital':>18}{X}"]
-    for r in res["cost_model"]["rows"]:
-        lines.append(f"{r['writes_per_month']:>9,} writes" + "".join(f"{'$' + format(x['total_usd'], ',.0f'):>13}" for x in r["llm_response_only"].values())
-                     + f"{'$' + format(r['audital']['usd'], ',') + ' ' + r['audital']['tier']:>18}")
-    lines.append("LLM columns are modelled, not run. They check the response only, so they share its blind spots.")
+              f"{G}Receipts     {res['receipts']['verified']}/{res['receipts']['issued']} Ed25519 signatures verified offline{X}"]
     p1, p2 = (res["boundary_probes"][p] for p in PROBES)
     lines += ["", f"{Y}Known blind spots (separate probes): reverted after readback, missed {p1['reported_success']}/{p1['runs']}; "
               f"lag beyond polling, false alarm {p2['flagged']}/{p2['runs']}{X}"]
@@ -361,9 +345,6 @@ def main():
                          "response_only_caught": sum(not r["reported_success"] for r in hit["response_only"]),
                          "gate_readback_caught": sum(not r["reported_success"] for r in hit["gate_readback"]),
                          "caught_by": dict(Counter(r["flagged_by"] for r in hit["gate_readback"]))}
-    c_missed = [r for r in by_stack["C"]["trust_200"] if r["wasted_turns"]]
-    turns = sum(r["wasted_turns"] for r in c_missed) / len(c_missed)
-    miss_rate = overall["response_only"]["false_success"] / overall["response_only"]["injected_faults"]
     receipts = [r["receipt"] for r in gated]
     res = {
         "label": LABEL,
@@ -383,9 +364,6 @@ def main():
                     "receipt_signing_ms": lat([r["sign_ms"] for r in gated])},
         "receipts": {"issued": len(receipts), "verified": sum(receipt.verify(r) is None for r in receipts)},
         "boundary_probes": probes,
-        "cost_model": {"kind": "model, not measurement", "assumptions": cost.ASSUMPTIONS, "turns_per_missed_failure": turns,
-                       "response_only_miss_rate": miss_rate, "llm_prices_usd_per_mtok": cost.LLM_PRICES,
-                       "sources": [cost.LLM_PRICE_SOURCE, cost.AUDITAL_SOURCE], "rows": cost.model(turns, miss_rate)},
     }
 
     def dump(name, obj):
